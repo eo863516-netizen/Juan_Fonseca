@@ -11,13 +11,16 @@
 {% block content %}
 <div class="animate-up">
     <h1 class="welcome-h1">¡BIENVENIDO!</h1>
-    <p class="welcome-p">¿No tiene una cuenta? <a href="{% url 'usuarios:registro' %}">Regístrese</a></p>
+    <p class="welcome-p">¿No tiene una cuenta? <a href="{% url 'usuarios:registro' %}">JUAN ESTEBAN fONSECA </a></p>
 </div>
 
 {% if messages %}
 {% for message in messages %}
-<div class="alert-custom {% if 'Cambiado a modo Local' in message|stringformat:'s' %}alert-custom--local{% elif 'success' in message.tags or 'info' in message.tags %}alert-custom--positive{% endif %} animate__animated animate__shakeX">
-    <i class="bi {% if 'Cambiado a modo Local' in message|stringformat:'s' %}bi-hdd-fill{% elif 'success' in message.tags or 'info' in message.tags %}bi-check-circle-fill{% else %}bi-exclamation-circle-fill{% endif %} me-2"></i> {{ message }}
+<div
+    class="alert-custom {% if 'Cambiado a modo Local' in message|stringformat:'s' %}alert-custom--local{% elif 'success' in message.tags or 'info' in message.tags %}alert-custom--positive{% endif %} animate__animated animate__shakeX">
+    <i
+        class="bi {% if 'Cambiado a modo Local' in message|stringformat:'s' %}bi-hdd-fill{% elif 'success' in message.tags or 'info' in message.tags %}bi-check-circle-fill{% else %}bi-exclamation-circle-fill{% endif %} me-2"></i>
+    {{ message }}
 </div>
 {% endfor %}
 {% endif %}
@@ -66,8 +69,7 @@
         <!-- Verificación CAPTCHA real validada en servidor -->
         <div class="recaptcha-mock" id="captcha-widget" role="checkbox" aria-checked="false" tabindex="0"
             data-reto-url="{% url 'usuarios:captcha_reto' %}"
-            data-verificar-url="{% url 'usuarios:captcha_verificar' %}"
-            onclick="toggleCaptcha()"
+            data-verificar-url="{% url 'usuarios:captcha_verificar' %}" onclick="toggleCaptcha()"
             onkeydown="handleCaptchaKeydown(event)">
             <div class="recaptcha-left">
                 <div class="recaptcha-checkbox" id="captcha-box">
@@ -97,9 +99,8 @@
                 <img id="captcha-challenge-img" src="" alt="Código de verificación" class="captcha-challenge-img">
             </div>
             <div class="captcha-input-row">
-                <input type="text" id="captcha-answer-input" class="captcha-answer-input"
-                    maxlength="6" autocomplete="off" spellcheck="false"
-                    placeholder="Ej: 7K4PM" aria-label="Código de verificación">
+                <input type="text" id="captcha-answer-input" class="captcha-answer-input" maxlength="6"
+                    autocomplete="off" spellcheck="false" placeholder="Ej: 7K4PM" aria-label="Código de verificación">
                 <button type="button" id="captcha-verify-btn" class="captcha-verify-btn"
                     onclick="verificarRetoCaptcha(event)">
                     Verificar
